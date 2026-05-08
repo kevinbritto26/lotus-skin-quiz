@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skin Trust Score Quiz | Lotus Herbals</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f9f4;
+      color: #2d2d2d;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #2a7a2a;
+      color: white;
+      text-align: center;
+      padding: 24px 16px 16px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    .lotus-logo {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 36px auto;
+      padding: 0 16px 60px;
+    }
+
+    .progress-bar-wrap {
+      background: #d4ecd4;
+      border-radius: 20px;
+      height: 10px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #2a7a2a;
+      border-radius: 20px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-label {
+      text-align: right;
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .question-number {
+      font-size: 0.8rem;
+      color: #2a7a2a;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f4f9f4;
+      border: 2px solid #d4ecd4;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #2d2d2d;
+    }
+
+    .option-btn:hover {
+      background: #e6f4e6;
+      border-color: #2a7a2a;
+      color: #2a7a2a;
+      font-weight: 600;
+    }
+
+    .option-btn.selected {
+      background: #2a7a2a;
+      border-color: #2a7a2a;
+      color: white;
+      font-weight: 600;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-back {
+      background: #e0e0e0;
+      color: #555;
+    }
+
+    .btn-back:hover { background: #ccc; }
+
+    .btn-next {
+      background: #2a7a2a;
+      color: white;
+    }
+
+    .btn-next:hover { background: #1e5c1e; }
+
+    .btn-next:disabled {
+      background: #a5c8a5;
+      cursor: not-allowed;
+    }
+
+    /* Result Screen */
+    .result-card {
+      background: white;
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      display: none;
+    }
+
+    .result-icon { font-size: 3.5rem; margin-bottom: 12px; }
+
+    .result-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #2a7a2a;
+      margin-bottom: 8px;
+    }
+
+    .result-subtitle {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .score-badge {
+      display: inline-block;
+      background: #2a7a2a;
+      color: white;
+      font-size: 2rem;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      line-height: 90px;
+      margin: 0 auto 24px;
+    }
+
+    .product-rec {
+      background: #f4f9f4;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2a7a2a;
+      text-align: left;
+    }
+
+    .product-rec h3 {
+      font-size: 1.1rem;
+      color: #2a7a2a;
+      margin-bottom: 6px;
+    }
+
+    .product-rec p {
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .tips-section {
+      background: #fff8e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .tips-section h3 {
+      font-size: 1rem;
+      color: #e65100;
+      margin-bottom: 10px;
+    }
+
+    .tips-section ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .btn-restart {
+      background: #2a7a2a;
+      color: white;
+      padding: 14px 36px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-restart:hover { background: #1e5c1e; }
+
+    /* Intro Screen */
+    .intro-card {
+      background: white;
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .intro-card h2 {
+      font-size: 1.6rem;
+      color: #2a7a2a;
+      margin-bottom: 12px;
+    }
+
+    .intro-card p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .intro-features {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .feature-chip {
+      background: #e6f4e6;
+      color: #2a7a2a;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-start {
+      background: #2a7a2a;
+      color: white;
+      padding: 14px 40px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-start:hover { background: #1e5c1e; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.5rem; }
+      .card, .result-card, .intro-card { padding: 22px 16px; }
+      .question-text { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="lotus-logo">🌿</div>
+  <h1>Lotus Herbals</h1>
+  <p>Skin Trust Score Quiz — Find Your Perfect Sun Protection</p>
+</header>
+
+<div class="container">
+
+  <!-- INTRO SCREEN -->
+  <div class="intro-card" id="introScreen">
+    <h2>What's Your Skin Trust Score?</h2>
+    <p>Answer 8 quick questions about your skin type, lifestyle, and sun exposure habits. We'll recommend the perfect Lotus Herbals sunscreen regimen — personalized just for you.</p>
+    <div class="intro-features">
+      <span class="feature-chip">🧴 Fragrance-Free</span>
+      <span class="feature-chip">👨‍⚕️ Dermatologist Recommended</span>
+      <span class="feature-chip">🌿 Herbal Actives</span>
+      <span class="feature-chip">✅ No White Cast</span>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Start the Quiz →</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" style="display:none;">
+    <div class="progress-label" id="progressLabel">Question 1 of 8</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:12.5%"></div>
+    </div>
+
+    <div class="card">
+      <div class="question-number" id="questionNumber">Question 1</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="nav-buttons">
+        <button class="btn btn-back" id="backBtn" onclick="prevQuestion()" style="visibility:hidden;">← Back</button>
+        <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="result-card" id="resultScreen">
+    <div class="result-icon" id="resultIcon"></div>
+    <div class="score-badge" id="scoreBadge"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-subtitle" id="resultSubtitle"></div>
+    <div class="product-rec" id="productRec"></div>
+    <div class="tips-section" id="tipsSection"></div>
+    <p style="font-size:0.85rem;color:#888;margin-bottom:16px;">Available at Nykaa, Amazon, Health & Glow, and all leading pharmacies.</p>
+    <button class="btn-restart" onclick="restartQuiz()">🔄 Retake the Quiz</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 Lotus Herbals Pvt. Ltd. | Dermatologist Recommended | Fragrance-Free | Cruelty-Free 🌿
+</footer>
+
+<script>
+  const questions = [
+    {
+      text: "How would you describe your skin type?",
+      options: [
+        { label: "Oily — shiny by midday, prone to breakouts", value: "oily" },
+        { label: "Dry — feels tight, flaky, or rough", value: "dry" },
+        { label: "Combination — oily T-zone, dry cheeks", value: "combination" },
+        { label: "Normal — balanced, rarely problematic", value: "normal" },
+        { label: "Sensitive — reacts easily to products", value: "sensitive" }
+      ]
+    },
+    {
+      text: "How much time do you spend outdoors on a typical day?",
+      options: [
+        { label: "Less than 30 minutes — mostly indoors", value: "low" },
+        { label: "30 minutes to 2 hours — commuting or errands", value: "medium" },
+        { label: "2 to 4 hours — outdoor meetings or walks", value: "high" },
+        { label: "More than 4 hours — outdoor work or sports", value: "very_high" }
+      ]
+    },
+    {
+      text: "What is your primary concern when choosing a sunscreen?",
+      options: [
+        { label: "No white cast or greasy residue", value: "texture" },
+        { label: "Strong SPF protection (SPF 50+)", value: "spf" },
+        { label: "Fragrance-free and gentle on skin", value: "fragrance" },
+        { label: "Works well under makeup", value: "makeup" },
+        { label: "Water and sweat resistance", value: "water" }
+      ]
+    },
+    {
+      text: "What best describes your daily routine?",
+      options: [
+        { label: "Office professional — desk job, AC environment", value: "office" },
+        { label: "Student — campus life, mix of indoors and outdoors", value: "student" },
+        { label: "Active lifestyle — gym, sports, or outdoor activities", value: "active" },
+        { label: "Frequent traveller — flights, different climates", value: "traveller" }
+      ]
+    },
+    {
+      text: "Have you experienced any of the following skin concerns?",
+      options: [
+        { label: "Hyperpigmentation or dark spots", value: "pigmentation" },
+        { label: "Acne or clogged pores", value: "acne" },
+        { label: "Dryness or dehydration", value: "dryness" },
+        { label: "Redness or irritation", value: "redness" },
+        { label: "No major concerns — just want protection", value: "none" }
+      ]
+    },
+    {
+      text: "How do you feel about fragranced skincare products?",
+      options: [
+        { label: "I prefer fragrance-free — scents irritate my skin", value: "no_fragrance" },
+        { label: "I don't mind a light, natural scent", value: "light_scent" },
+        { label: "I enjoy a pleasant fragrance in my products", value: "fragrance_ok" },
+        { label: "I've never thought about it", value: "neutral" }
+      ]
+    },
+    {
+      text: "What format of sunscreen do you prefer?",
+      options: [
+        { label: "Lightweight gel — fast-absorbing, no residue", value: "gel" },
+        { label: "Cream — rich, moisturising protection", value: "cream" },
+        { label: "Spray — quick and convenient", value: "spray" },
+        { label: "Stick — portable, easy to reapply", value: "stick" }
+      ]
+    },
+    {
+      text: "How consistent are you with applying sunscreen?",
+      options: [
+        { label: "Every day, rain or shine — it's a non-negotiable", value: "daily" },
+        { label: "Most days, but I sometimes skip indoors", value: "mostly" },
+        { label: "Only when I know I'll be in the sun", value: "sometimes" },
+        { label: "Rarely — I'm just starting my sunscreen journey", value: "rarely" }
+      ]
+    }
+  ];
+
+  let currentQuestion = 0;
+  let answers = [];
+  let selectedOption = null;
+
+  function startQuiz() {
+    document.getElementById('introScreen').style.display = 'none';
+    document.getElementById('quizScreen').style.display = 'block';
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1}`;
+    document.getElementById('questionText').textContent = q.text;
+    document.getElementById('progressLabel').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+    document.getElementById('progressBar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+    const container = document.getElementById('optionsContainer');
+    container.innerHTML = '';
+
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.label;
+      btn.dataset.value = opt.value;
+      btn.onclick = () => selectOption(btn, opt.value);
+      if (answers[currentQuestion] === opt.value) {
+        btn.classList.add('selected');
+        selectedOption = opt.value;
+        document.getElementById('nextBtn').disabled = false;
+      }
+      container.appendChild(btn);
+    });
+
+    document.getElementById('backBtn').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+    document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? 'See My Results 🌿' : 'Next →';
+    document.getElementById('nextBtn').disabled = answers[currentQuestion] === undefined;
+    selectedOption = answers[currentQuestion] || null;
+  }
+
+  function selectOption(btn, value) {
+    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedOption = value;
+    document.getElementById('nextBtn').disabled = false;
+  }
+
+  function nextQuestion() {
+    if (!selectedOption) return;
+    answers[currentQuestion] = selectedOption;
+    selectedOption = null;
+
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      selectedOption = answers[currentQuestion] || null;
+      loadQuestion();
+    }
+  }
+
+  function showResult() {
+    document.getElementById('quizScreen').style.display = 'none';
+    const resultScreen = document.getElementById('resultScreen');
+    resultScreen.style.display = 'block';
+
+    // Score calculation
+    let score = 0;
+    const skinType = answers[0];
+    const exposure = answers[1];
+    const format = answers[6];
+    const consistency = answers[7];
+
+    if (exposure === 'high' || exposure === 'very_high') score += 30;
+    else if (exposure === 'medium') score += 20;
+    else score += 10;
+
+    if (consistency === 'daily') score += 30;
+    else if (consistency === 'mostly') score += 20;
+    else if (consistency === 'sometimes') score += 10;
+    else score += 5;
+
+    if (answers[2] === 'spf') score += 20;
+    else score += 10;
+
+    if (answers[5] === 'no_fragrance') score += 20;
+    else score += 10;
+
+    score = Math.min(score, 100);
+
+    document.getElementById('scoreBadge').textContent = score;
+
+    // Determine recommendation
+    let icon, title, subtitle, productHTML, tipsHTML;
+
+    if (skinType === 'oily' || skinType === 'combination' || format === 'gel') {
+      icon = '💧';
+      title = 'Your Match: Safe Sun Gel Sunscreen SPF 50';
+      subtitle = 'Lightweight, non-greasy, and fast-absorbing — perfect for your skin type and lifestyle.';
+      productHTML = `
+        <h3>🌿 Lotus Herbals Safe Sun Gel Sunscreen SPF 50 PA+++</h3>
+        <p>A water-based, fragrance-free gel formula that controls shine, prevents breakouts, and delivers broad-spectrum UVA/UVB protection. Dermatologist recommended. No white cast. Ideal for oily, combination, and acne-prone skin.</p>
+      `;
+      tipsHTML = `
+        <h3>☀️ Your Personalised Sun Care Tips</h3>
+        <ul>
+          <li>Apply 15 minutes before sun exposure for best results</li>
+          <li>Reapply every 2 hours if outdoors for extended periods</li>
+          <li>Use a pea-sized amount for your face — more isn't always better</li>
+          <li>Pair with a gentle, oil-free moisturiser for balanced hydration</li>
+          <li>Don't skip sunscreen on cloudy days — UV rays penetrate clouds</li>
+        </ul>
+      `;
+    } else if (skinType === 'dry' || skinType === 'sensitive' || format === 'cream') {
+      icon = '🌸';
+      title = 'Your Match: Safe Sun Cream Sunscreen SPF 50';
+      subtitle = 'Rich, nourishing, and soothing — designed for dry and sensitive skin that needs extra care.';
+      productHTML = `
+        <h3>🌿 Lotus Herbals Safe Sun Cream Sunscreen SPF 50 PA+++</h3>
+        <p>A hydrating, fragrance-free cream formula enriched with herbal actives that soothes, moisturises, and protects. Dermatologist recommended. Gentle enough for sensitive skin. No white cast. Ideal for dry, normal, and sensitive skin types.</p>
+      `;
+      tipsHTML = `
+        <h3>☀️ Your Personalised Sun Care Tips</h3>
+        <ul>
+          <li>Apply generously — dry skin absorbs product faster</li>
+          <li>Layer over your moisturiser for maximum hydration and protection</li>
+          <li>Reapply every 2 hours, especially after sweating or swimming</li>
+          <li>Look for fragrance-free, alcohol-free formulas to avoid irritation</li>
+          <li>Patch test new products on your inner wrist before full application</li>
+        </ul>
+      `;
+    } else {
+      icon = '✨';
+      title = 'Your Match: Safe Sun Daily Multi-Function Sunscreen SPF 50';
+      subtitle = 'Versatile, lightweight, and effective — the perfect everyday sunscreen for your balanced lifestyle.';
+      productHTML = `
+        <h3>🌿 Lotus Herbals Safe Sun Daily Multi-Function Sunscreen SPF 50 PA+++</h3>
+        <p>A balanced, fragrance-free formula that works for all skin types. Lightweight texture, no white cast, and broad-spectrum protection. Dermatologist recommended. Perfect for daily use, under makeup, and on-the-go lifestyles.</p>
+      `;
+      tipsHTML = `
+        <h3>☀️ Your Personalised Sun Care Tips</h3>
+        <ul>
+          <li>Make sunscreen the last step in your morning skincare routine</li>
+          <li>Reapply every 2 hours when outdoors — set a phone reminder!</li>
+          <li>Use a sunscreen stick for easy reapplication over makeup</li>
+          <li>Don't forget your neck, ears, and the back of your hands</li>
+          <li>SPF in your moisturiser alone is not enough — always use a dedicated sunscreen</li>
+        </ul>
+      `;
+    }
+
+    document.getElementById('resultIcon').textContent = icon;
+    document.getElementById('resultTitle').textContent = title;
+    document.getElementById('resultSubtitle').textContent = subtitle;
+    document.getElementById('productRec').innerHTML = productHTML;
+    document.getElementById('tipsSection').innerHTML = tipsHTML;
+  }
+
+  function restartQuiz() {
+    currentQuestion = 0;
+    answers = [];
+    selectedOption = null;
+    document.getElementById('resultScreen').style.display = 'none';
+    document.getElementById('introScreen').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
